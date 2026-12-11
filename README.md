@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr" class="h-full">
 <head>
@@ -127,7 +126,7 @@
             box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
         }
 
-        /* Printable area dashed border matching the photo */
+        /* Printable area dashed border */
         .print-boundary {
             border: 1.5px dashed rgba(245, 158, 11, 0.45);
             background: rgba(245, 158, 11, 0.02);
@@ -172,7 +171,7 @@
     <!-- Top Application Bar -->
     <header class="border-b border-studio-border bg-studio-900/90 backdrop-blur-md sticky top-0 z-40 shrink-0">
         <div class="w-full px-4 sm:px-6 h-16 flex items-center justify-between">
-            <!-- Brand Logo with exact typography from photo -->
+            <!-- Brand Logo -->
             <div class="flex items-center space-x-3">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-600 to-amber-400 flex items-center justify-center text-white shadow-lg shadow-amber-500/25">
                     <i class="fa-solid fa-shirt text-xl"></i>
@@ -183,19 +182,24 @@
                 </div>
             </div>
 
-            <!-- Top Right Action Controls from photo -->
+            <!-- Top Right Action Controls + YENİ FAVORİLER BUTONU -->
             <div class="flex items-center space-x-2.5">
+                <button id="btn-open-favorites" class="px-3.5 py-2 text-xs font-semibold text-zinc-300 hover:text-rose-400 bg-studio-850 hover:bg-studio-800 border border-studio-border rounded-xl transition-all flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-heart text-rose-500"></i>
+                    <span class="hidden sm:inline">Favoriler</span>
+                    <span id="favorites-count-badge" class="bg-rose-500 text-white text-[10px] font-extrabold px-1.5 py-0.2 rounded-full">0</span>
+                </button>
                 <button id="btn-size-chart" class="px-3.5 py-2 text-xs font-semibold text-zinc-300 hover:text-white bg-studio-850 hover:bg-studio-800 border border-studio-border rounded-xl transition-all flex items-center gap-2 shadow-sm">
                     <i class="fa-solid fa-ruler-horizontal text-amberBrand-500"></i>
-                    <span>Beden Rehberi</span>
+                    <span class="hidden md:inline">Beden Rehberi</span>
                 </button>
                 <button id="btn-reset-design" class="px-3.5 py-2 text-xs font-semibold text-zinc-300 hover:text-rose-400 bg-studio-850 hover:bg-studio-800 border border-studio-border rounded-xl transition-all flex items-center gap-2 shadow-sm">
                     <i class="fa-solid fa-rotate-left"></i>
-                    <span>Sıfırla</span>
+                    <span class="hidden sm:inline">Sıfırla</span>
                 </button>
                 <button id="btn-save-design" class="px-4 py-2 text-xs font-bold text-emerald-400 hover:text-emerald-300 bg-studio-850 hover:bg-studio-800 border border-studio-border rounded-xl transition-all flex items-center gap-2 shadow-sm">
                     <i class="fa-solid fa-download"></i>
-                    <span>Tasarımı İndir</span>
+                    <span class="hidden sm:inline">Tasarımı İndir</span>
                 </button>
             </div>
         </div>
@@ -205,8 +209,8 @@
     <main class="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
 
         <!-- LEFT PANEL: CUSTOMIZATION & GARMENT CARDS -->
-        <aside class="w-full lg:w-[380px] bg-studio-900 border-r border-studio-border flex flex-col z-20 shrink-0 h-[46vh] lg:h-auto border-b lg:border-b-0">
-            <!-- Navigation Tabs: Ürün, Renk, Yazı, Grafik, Desen -->
+        <aside class="w-full lg:w-[390px] bg-studio-900 border-r border-studio-border flex flex-col z-20 shrink-0 h-[48vh] lg:h-auto border-b lg:border-b-0">
+            <!-- Navigation Tabs -->
             <div class="flex border-b border-studio-border bg-studio-950/60 text-xs font-semibold overflow-x-auto custom-scrollbar shrink-0">
                 <button class="nav-tab active flex-1 min-w-[70px] py-3 px-2 border-b-2 border-transparent text-zinc-400 hover:text-zinc-200 transition-all flex flex-col items-center gap-1.5" data-tab="garment">
                     <i class="fa-solid fa-shirt text-base text-amberBrand-500"></i>
@@ -233,14 +237,39 @@
             <!-- Tab Content Area -->
             <div class="flex-1 overflow-y-auto p-4 custom-scrollbar">
                 
-                <!-- TAB 1: PRODUCT CATALOG CARDS (Exact match to photo: 8 items, 2-column grid, detailed illustrations) -->
+                <!-- TAB 1: PRODUCT CATALOG CARDS (ARAMA, FİLTRELEME VE SIRALAMA EKLENDİ) -->
                 <div id="tab-garment" class="tab-pane space-y-3.5">
                     <div class="flex items-center justify-between">
                         <h3 class="text-xs uppercase font-extrabold tracking-wider text-zinc-400">KIYAFET TİPİ SEÇİN</h3>
-                        <span class="text-[11px] text-zinc-500">8 Model Mevcut</span>
+                        <span id="garment-count-badge" class="text-[11px] text-zinc-500">8 Model Mevcut</span>
                     </div>
 
-                    <!-- 2-Column Product Grid matching user photo -->
+                    <!-- YENİ ÖZELLİK 1: ARAMA ÇUBUĞU -->
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs"></i>
+                        <input type="text" id="garment-search-input" placeholder="Model ara (Örn: Hoodie, Oversize, Beyaz)..." class="w-full bg-studio-850 border border-studio-border rounded-xl pl-9 pr-8 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amberBrand-500 transition-all">
+                        <button id="btn-clear-search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white text-xs" title="Aramayı Temizle">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <!-- YENİ ÖZELLİK 2: FİLTRELEME VE SIRALAMA -->
+                    <div class="grid grid-cols-2 gap-2">
+                        <select id="garment-type-filter" class="w-full bg-studio-850 border border-studio-border rounded-xl px-2.5 py-2 text-xs text-zinc-200 focus:outline-none focus:border-amberBrand-500 cursor-pointer">
+                            <option value="all">Tip: Tümü</option>
+                            <option value="hoodie">Kapüşonlu Hoodie</option>
+                            <option value="classic-tshirt">Klasik Tişört</option>
+                            <option value="oversized-tshirt">Oversize Tişört</option>
+                        </select>
+                        <select id="garment-sort-select" class="w-full bg-studio-850 border border-studio-border rounded-xl px-2.5 py-2 text-xs text-zinc-200 focus:outline-none focus:border-amberBrand-500 cursor-pointer">
+                            <option value="default">Sırala: Varsayılan</option>
+                            <option value="price-asc">Fiyat: Artan</option>
+                            <option value="price-desc">Fiyat: Azalan</option>
+                            <option value="name-asc">İsim: A - Z</option>
+                        </select>
+                    </div>
+
+                    <!-- 2-Column Product Grid -->
                     <div class="grid grid-cols-2 gap-3" id="garment-cards-grid">
                         <!-- Generated dynamically by JS -->
                     </div>
@@ -454,7 +483,7 @@
         <!-- CENTER PANEL: 3D REALISTIC WORKSPACE WITH PERSPECTIVE FLOOR GRID -->
         <section class="flex-1 bg-studio-950 flex flex-col items-center justify-center p-4 sm:p-8 relative min-h-[400px] overflow-hidden studio-viewport" id="viewport-stage">
             
-            <!-- Perspective 3D Floor Grid matching user photo -->
+            <!-- Perspective 3D Floor Grid -->
             <div class="perspective-floor-grid"></div>
 
             <!-- Soft Studio Spotlight behind garment -->
@@ -489,354 +518,227 @@
                 <!-- Element Size Slider -->
                 <div class="flex items-center gap-2.5">
                     <span class="text-[11px] text-zinc-400 font-semibold whitespace-nowrap"><i class="fa-solid fa-up-right-and-down-left-from-center mr-1 text-amberBrand-500"></i>Boyut:</span>
-                    <input type="range" id="element-size-slider" min="12" max="160" value="42" class="flex-1 accent-amberBrand-500 bg-studio-800 h-1.5">
-                    <span id="element-size-label" class="text-[11px] text-amberBrand-400 font-bold w-8 text-right">42</span>
+                    <input type="range" id="element-size-slider" min="14" max="140" value="42" class="flex-1 accent-amberBrand-500 bg-studio-800 h-1.5">
+                    <span id="element-size-label" class="text-[11px] font-mono font-bold text-amberBrand-400 w-7 text-right">42</span>
                 </div>
             </div>
 
-            <!-- 3D Garment Stage Container with interactive tilt -->
-            <div class="relative w-full max-w-[460px] aspect-square flex items-center justify-center select-none garment-3d-stage z-10" id="garment-stage">
-                
-                <!-- Realistic 3D Garment Vector Engine (SVG) -->
-                <svg id="garment-vector-canvas" class="w-full h-full filter drop-shadow-[0_25px_35px_rgba(0,0,0,0.85)] transition-all duration-300" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- SVG Defs & Shading Layers injected dynamically -->
-                </svg>
+            <!-- Front / Back View Switcher -->
+            <div class="absolute top-5 left-5 z-30 flex items-center gap-1.5 bg-studio-900/90 border border-studio-border p-1.5 rounded-2xl shadow-xl backdrop-blur-md">
+                <button id="toggle-view-front" class="px-5 py-2 text-xs font-extrabold rounded-xl bg-amberBrand-500 text-black transition-all shadow-md shadow-amber-500/20">Ön Yüz</button>
+                <button id="toggle-view-back" class="px-5 py-2 text-xs font-semibold rounded-xl text-zinc-400 hover:text-white transition-all">Arka Yüz</button>
+            </div>
 
-                <!-- Interactive Printable Area Overlay (aligned with chest & torso) -->
-                <div id="garment-print-box" class="print-boundary absolute w-[40%] h-[50%] top-[25%] left-[30%] rounded-xl overflow-hidden flex items-center justify-center pointer-events-auto">
-                    <!-- Front design layer -->
+            <!-- 3D Garment Interactive Stage -->
+            <div id="garment-stage" class="garment-3d-stage relative z-10 w-[330px] sm:w-[440px] h-[360px] sm:h-[460px] flex items-center justify-center">
+                <!-- SVG Vector Garment Canvas -->
+                <svg id="garment-vector-canvas" viewBox="0 0 600 600" class="w-full h-full pointer-events-none select-none"></svg>
+
+                <!-- Printable Area Boundary & Layers -->
+                <div id="garment-print-box" class="print-boundary absolute rounded-xl overflow-hidden" style="top: 27%; left: 32%; width: 36%; height: 42%;">
                     <div id="design-layer-front" class="w-full h-full relative"></div>
-                    <!-- Back design layer -->
                     <div id="design-layer-back" class="w-full h-full relative hidden"></div>
                 </div>
             </div>
 
-            <!-- Center Bottom Controls matching user photo: Hint Badge & View Switch Toggle -->
-            <div class="absolute bottom-6 flex flex-col items-center gap-2.5 z-20 pointer-events-auto">
-                
-                <!-- Hint Badge from photo: "🔥 Öğeleri sürükleyip boyutlandırabilirsiniz" -->
-                <div class="bg-studio-900/90 border border-studio-border/80 px-4 py-1.5 rounded-full shadow-xl flex items-center gap-2 text-xs font-semibold text-zinc-300 backdrop-blur-md">
-                    <i class="fa-solid fa-fire text-amberBrand-500"></i>
-                    <span>Öğeleri sürükleyip boyutlandırabilirsiniz</span>
-                </div>
-
-                <!-- Pill Switch Toggle from photo: [ Ön Yüz ] [ Arka Yüz ] -->
-                <div class="bg-studio-900/90 border border-studio-border p-1 rounded-2xl shadow-2xl flex items-center space-x-1 backdrop-blur-md">
-                    <button id="toggle-view-front" class="px-5 py-2 text-xs font-extrabold rounded-xl bg-amberBrand-500 text-black transition-all shadow-md shadow-amber-500/20">
-                        Ön Yüz
-                    </button>
-                    <button id="toggle-view-back" class="px-5 py-2 text-xs font-semibold rounded-xl text-zinc-400 hover:text-white transition-all">
-                        Arka Yüz
-                    </button>
-                </div>
-
+            <!-- Studio Interaction Hint -->
+            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 bg-studio-900/80 border border-studio-border px-4 py-1.5 rounded-full text-[11px] text-zinc-400 backdrop-blur-sm flex items-center gap-2 whitespace-nowrap">
+                <i class="fa-solid fa-hand-pointer text-amberBrand-500"></i>
+                <span>Öğeleri sürükleyebilir ve köşelerinden boyutlandırabilirsiniz</span>
             </div>
-
         </section>
 
-        <!-- RIGHT PANEL: SIZE SELECTOR, DESIGN SUMMARY & CHECKOUT CTA -->
-        <aside class="w-full lg:w-80 bg-studio-900 border-l border-studio-border p-5 flex flex-col justify-between z-20 shrink-0">
-            <div class="space-y-6">
-                
-                <!-- Beden Seçimi matching photo -->
+        <!-- RIGHT PANEL: SUMMARY, SIZE & CHECKOUT + YENİ FAVORİYE EKLEME ETKİLEŞİMİ -->
+        <aside class="w-full lg:w-[320px] bg-studio-900 border-l border-studio-border p-5 flex flex-col justify-between z-20 shrink-0 overflow-y-auto custom-scrollbar">
+            <div class="space-y-5">
+                <!-- Selected Product Header & Favorite Button -->
+                <div class="flex items-start justify-between gap-2 pb-4 border-b border-studio-border">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amberBrand-500">AKTİF TASARIM</span>
+                        <h2 id="summary-product-name" class="text-base font-heading font-extrabold text-white mt-0.5">Kapüşonlu Hoodie</h2>
+                    </div>
+                    <!-- YENİ KULLANICI ETKİLEŞİMİ: Mevcut Tasarımı Favoriye Ekleme Butonu -->
+                    <button id="btn-toggle-favorite" title="Bu Tasarımı Favorilere Kaydet" class="w-10 h-10 rounded-xl bg-studio-850 hover:bg-rose-500/15 border border-studio-border hover:border-rose-500/50 flex items-center justify-center text-zinc-400 hover:text-rose-500 transition-all shrink-0">
+                        <i id="favorite-heart-icon" class="fa-regular fa-heart text-lg"></i>
+                    </button>
+                </div>
+
+                <!-- Size Selection Pills -->
                 <div>
-                    <div class="flex justify-between items-center mb-2.5">
-                        <label class="text-xs uppercase font-extrabold tracking-wider text-zinc-400">BEDEN SEÇİMİ</label>
-                        <span id="stock-badge" class="text-[10px] text-emerald-400 font-bold bg-emerald-950/70 border border-emerald-800/40 px-2 py-0.5 rounded-md">Stokta Var</span>
-                    </div>
-                    <div class="grid grid-cols-5 gap-1.5" id="size-button-group">
+                    <label class="text-xs uppercase font-extrabold tracking-wider text-zinc-400 block mb-2.5">BEDEN SEÇİMİ</label>
+                    <div class="grid grid-cols-5 gap-2">
                         <button class="size-pill py-2.5 text-xs font-bold rounded-xl border border-studio-border bg-studio-850 text-zinc-300 hover:border-zinc-500 transition-all" data-size="S">S</button>
-                        <button class="size-pill active py-2.5 text-xs font-bold rounded-xl border border-amberBrand-500 bg-amberBrand-500 text-black transition-all shadow-md shadow-amber-500/20" data-size="M">M</button>
-                        <button class="size-pill py-2.5 text-xs font-bold rounded-xl border border-studio-border bg-studio-850 text-zinc-300 hover:border-zinc-500 transition-all" data-size="L">L</button>
+                        <button class="size-pill py-2.5 text-xs font-bold rounded-xl border border-studio-border bg-studio-850 text-zinc-300 hover:border-zinc-500 transition-all" data-size="M">M</button>
+                        <button class="size-pill active py-2.5 text-xs font-bold rounded-xl border border-amberBrand-500 bg-amberBrand-500 text-black transition-all shadow-md shadow-amber-500/20" data-size="L">L</button>
                         <button class="size-pill py-2.5 text-xs font-bold rounded-xl border border-studio-border bg-studio-850 text-zinc-300 hover:border-zinc-500 transition-all" data-size="XL">XL</button>
-                        <button class="size-pill py-2.5 text-xs font-bold rounded-xl border border-studio-border bg-studio-850 text-zinc-300 hover:border-zinc-500 transition-all" data-size="2XL">2XL</button>
+                        <button class="size-pill py-2.5 text-xs font-bold rounded-xl border border-studio-border bg-studio-850 text-zinc-300 hover:border-zinc-500 transition-all" data-size="XXL">XXL</button>
                     </div>
                 </div>
 
-                <!-- Tasarım Özeti matching photo -->
-                <div class="border-t border-studio-border pt-4 space-y-3">
-                    <h4 class="text-xs uppercase font-extrabold tracking-wider text-zinc-400">TASARIM ÖZETİ</h4>
-                    
-                    <div class="flex justify-between text-xs">
-                        <span class="text-zinc-500">Seçilen Ürün:</span>
-                        <span id="summary-product-name" class="font-bold text-white">Oversized Tişört</span>
+                <!-- Design Details & Pricing Summary -->
+                <div class="pt-4 border-t border-studio-border space-y-2.5 text-xs">
+                    <div class="flex justify-between text-zinc-400">
+                        <span>Baskı Tekniği</span>
+                        <span id="summary-technique-name" class="text-zinc-200 font-semibold">Dijital Baskı</span>
                     </div>
-                    <div class="flex justify-between text-xs">
-                        <span class="text-zinc-500">Teknik:</span>
-                        <span id="summary-technique-name" class="font-semibold text-zinc-200">Dijital Baskı</span>
+                    <div class="flex justify-between text-zinc-400">
+                        <span>Ekstra Öğeler</span>
+                        <span id="summary-extras-count" class="text-zinc-200 font-semibold">Yok</span>
                     </div>
-                    <div class="flex justify-between text-xs">
-                        <span class="text-zinc-500">Ekstra Detaylar:</span>
-                        <span id="summary-extras-count" class="font-semibold text-zinc-400">Yok</span>
+                    <div class="flex justify-between text-zinc-400 pt-2 border-t border-studio-border/50">
+                        <span>Taban Fiyat</span>
+                        <span id="summary-base-price" class="text-zinc-200 font-semibold">699 ₺</span>
                     </div>
-                </div>
-
-                <!-- Price Breakdown matching photo -->
-                <div class="border-t border-studio-border pt-4 space-y-2.5 bg-studio-950/60 p-4 rounded-2xl border border-studio-border">
-                    <div class="flex justify-between text-xs text-zinc-400">
-                        <span>Taban Ürün Fiyatı:</span>
-                        <span id="summary-base-price" class="font-semibold text-zinc-200">350 ₺</span>
+                    <div class="flex justify-between text-zinc-400">
+                        <span>Özelleştirme</span>
+                        <span id="summary-custom-price" class="text-zinc-200 font-semibold">0 ₺</span>
                     </div>
-                    <div class="flex justify-between text-xs text-zinc-400">
-                        <span>Baskı / Özelleştirme:</span>
-                        <span id="summary-custom-price" class="font-semibold text-zinc-200">0 ₺</span>
-                    </div>
-                    <div class="border-t border-studio-border pt-3 flex justify-between items-baseline">
-                        <span class="text-xs font-extrabold text-white uppercase tracking-wider">Toplam Tutar:</span>
-                        <div class="text-right">
-                            <span id="summary-total-price" class="text-2xl font-black text-amberBrand-500">350 ₺</span>
-                            <span class="block text-[10px] text-zinc-500 mt-0.5">KDV Dahil / Ücretsiz Kargo</span>
-                        </div>
+                    <div class="flex justify-between items-center pt-2.5 border-t border-studio-border">
+                        <span class="text-sm font-extrabold text-white">Toplam Tutar</span>
+                        <span id="summary-total-price" class="text-lg font-heading font-extrabold text-amberBrand-400">699 ₺</span>
                     </div>
                 </div>
-
             </div>
 
-            <!-- Big Bottom CTA Button matching photo: "🔒 Siparişi Tamamla" -->
-            <div class="pt-4 border-t border-studio-border">
-                <button id="btn-checkout-cta" class="w-full py-4 bg-gradient-to-r from-amberBrand-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-black rounded-2xl text-sm shadow-xl shadow-amber-500/25 transition-all transform active:scale-[0.98] flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-lock text-base"></i>
+            <!-- Checkout CTA -->
+            <div class="pt-5 mt-4 border-t border-studio-border">
+                <button id="btn-checkout-cta" class="w-full py-3.5 bg-gradient-to-r from-amberBrand-500 to-amber-600 hover:from-amberBrand-600 hover:to-amber-700 text-black font-extrabold rounded-xl text-xs uppercase tracking-wider transition-all shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-bag-shopping text-sm"></i>
                     <span>Siparişi Tamamla</span>
                 </button>
             </div>
         </aside>
-
     </main>
 
-    <!-- MODAL 1: CHECKOUT MODAL -->
-    <div id="modal-checkout-window" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
-        <div class="bg-studio-900 border border-studio-border rounded-3xl max-w-lg w-full p-6 space-y-5 relative shadow-2xl animate-fade-in">
-            <button class="modal-dismiss absolute top-5 right-5 text-zinc-400 hover:text-white text-lg">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <div class="flex items-center space-x-3.5">
-                <div class="w-11 h-11 rounded-2xl bg-amberBrand-500/20 text-amberBrand-500 flex items-center justify-center text-xl">
-                    <i class="fa-solid fa-circle-check"></i>
+    <!-- FAVORITES MODAL (YENİ KULLANICI ETKİLEŞİMİ) -->
+    <div id="modal-favorites-window" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-studio-900 border border-studio-border rounded-2xl max-w-md w-full p-5 shadow-2xl">
+            <div class="flex items-center justify-between pb-3 border-b border-studio-border">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-heart text-rose-500"></i>
+                    <h3 class="font-heading font-bold text-base text-white">Favori Tasarımlarım</h3>
                 </div>
-                <div>
-                    <h3 class="text-lg font-black text-white">Tasarımınız Hazır!</h3>
-                    <p class="text-xs text-zinc-400">Özel tasarımınız atölyemizde özenle üretilecek.</p>
-                </div>
+                <button class="modal-dismiss text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
-
-            <div class="bg-studio-950 p-4 rounded-2xl border border-studio-border space-y-2.5 text-xs">
-                <div class="flex justify-between text-zinc-300">
-                    <span>Kıyafet:</span>
-                    <span id="modal-item-title" class="font-bold text-white">-</span>
-                </div>
-                <div class="flex justify-between text-zinc-300">
-                    <span>Beden:</span>
-                    <span id="modal-item-size" class="font-bold text-white">M</span>
-                </div>
-                <div class="flex justify-between text-zinc-300">
-                    <span>Kumaş Rengi:</span>
-                    <div class="flex items-center gap-2">
-                        <span id="modal-color-preview" class="w-3.5 h-3.5 rounded-full border border-zinc-600 inline-block"></span>
-                        <span id="modal-item-color" class="font-bold text-white">-</span>
-                    </div>
-                </div>
-                <div class="flex justify-between text-zinc-300 border-t border-studio-border pt-2.5">
-                    <span class="text-sm font-bold text-white">Ödenecek Tutar:</span>
-                    <span id="modal-item-total" class="text-lg font-black text-amberBrand-500">0 ₺</span>
-                </div>
+            <div id="favorites-modal-list" class="py-4 max-h-[320px] overflow-y-auto custom-scrollbar space-y-2.5">
+                <!-- Populated by JS -->
             </div>
+        </div>
+    </div>
 
-            <form id="form-order" class="space-y-3">
-                <div>
-                    <label class="text-xs text-zinc-400 block mb-1 font-medium">Ad Soyad</label>
-                    <input type="text" required placeholder="Adınız Soyadınız" class="w-full bg-studio-850 border border-studio-border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-amberBrand-500">
-                </div>
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div>
-                        <label class="text-xs text-zinc-400 block mb-1 font-medium">E-Posta</label>
-                        <input type="email" required placeholder="ornek@mail.com" class="w-full bg-studio-850 border border-studio-border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-amberBrand-500">
+    <!-- SIZE CHART MODAL -->
+    <div id="modal-size-chart-window" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-studio-900 border border-studio-border rounded-2xl max-w-md w-full p-5 shadow-2xl">
+            <div class="flex items-center justify-between pb-3 border-b border-studio-border">
+                <h3 class="font-heading font-bold text-base text-white"><i class="fa-solid fa-ruler text-amberBrand-500 mr-2"></i>Beden Ölçü Tablosu (cm)</h3>
+                <button class="modal-dismiss text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="py-4 text-xs">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-studio-border text-zinc-400">
+                            <th class="py-2">Beden</th>
+                            <th class="py-2">Göğüs (En)</th>
+                            <th class="py-2">Boy</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-studio-border/50 text-zinc-200">
+                        <tr><td class="py-2 font-bold text-amberBrand-400">S</td><td>52 cm</td><td>70 cm</td></tr>
+                        <tr><td class="py-2 font-bold text-amberBrand-400">M</td><td>55 cm</td><td>72 cm</td></tr>
+                        <tr><td class="py-2 font-bold text-amberBrand-400">L</td><td>58 cm</td><td>74 cm</td></tr>
+                        <tr><td class="py-2 font-bold text-amberBrand-400">XL</td><td>61 cm</td><td>76 cm</td></tr>
+                        <tr><td class="py-2 font-bold text-amberBrand-400">XXL</td><td>64 cm</td><td>78 cm</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div id="modal-checkout-window" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-studio-900 border border-studio-border rounded-2xl max-w-md w-full p-5 shadow-2xl">
+            <div class="flex items-center justify-between pb-3 border-b border-studio-border">
+                <h3 class="font-heading font-bold text-base text-white">Sipariş Özeti & Onay</h3>
+                <button class="modal-dismiss text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="form-order" class="space-y-4 pt-4 text-xs">
+                <div class="bg-studio-850 p-3.5 rounded-xl border border-studio-border flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span id="modal-color-preview" class="w-8 h-8 rounded-lg border border-white/20"></span>
+                        <div>
+                            <div id="modal-item-title" class="font-bold text-white text-sm">Kapüşonlu Hoodie</div>
+                            <div class="text-zinc-400">Beden: <span id="modal-item-size" class="text-white font-bold">L</span> | Renk: <span id="modal-item-color" class="font-mono">#32373D</span></div>
+                        </div>
                     </div>
-                    <div>
-                        <label class="text-xs text-zinc-400 block mb-1 font-medium">Telefon</label>
-                        <input type="tel" required placeholder="05xx xxx xx xx" class="w-full bg-studio-850 border border-studio-border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-amberBrand-500">
-                    </div>
-                </div>
-                <div>
-                    <label class="text-xs text-zinc-400 block mb-1 font-medium">Teslimat Adresi</label>
-                    <textarea rows="2" required placeholder="Tam teslimat adresiniz..." class="w-full bg-studio-850 border border-studio-border rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-amberBrand-500"></textarea>
+                    <div id="modal-item-total" class="font-heading font-extrabold text-amberBrand-400 text-sm">699 ₺</div>
                 </div>
 
-                <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-amberBrand-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-black rounded-xl text-sm transition-all shadow-lg shadow-amber-500/25 mt-2">
-                    Siparişi Onayla & Üretime Başla
+                <div>
+                    <label class="text-zinc-400 block mb-1 font-semibold">Ad Soyad</label>
+                    <input type="text" required placeholder="Adınız ve Soyadınız" class="w-full bg-studio-850 border border-studio-border rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amberBrand-500">
+                </div>
+                <div>
+                    <label class="text-zinc-400 block mb-1 font-semibold">Teslimat Adresi</label>
+                    <textarea required rows="2" placeholder="Açık teslimat adresiniz..." class="w-full bg-studio-850 border border-studio-border rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-amberBrand-500"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3 bg-gradient-to-r from-amberBrand-500 to-amber-600 text-black font-extrabold rounded-xl uppercase tracking-wider shadow-lg">
+                    Siparişi Onayla
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- MODAL 2: SIZE CHART MODAL -->
-    <div id="modal-size-chart-window" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
-        <div class="bg-studio-900 border border-studio-border rounded-3xl max-w-md w-full p-6 space-y-4 relative shadow-2xl">
-            <button class="modal-dismiss absolute top-5 right-5 text-zinc-400 hover:text-white text-lg">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <h3 class="text-base font-black text-white flex items-center gap-2">
-                <i class="fa-solid fa-ruler-combined text-amberBrand-500"></i>
-                <span>Beden Ölçü Tablosu (cm)</span>
-            </h3>
-
-            <div class="overflow-x-auto rounded-xl border border-studio-border">
-                <table class="w-full text-xs text-left text-zinc-300 border-collapse">
-                    <thead class="bg-studio-850 text-zinc-400 uppercase text-[10px] font-bold">
-                        <tr>
-                            <th class="p-3 border-b border-studio-border">Beden</th>
-                            <th class="p-3 border-b border-studio-border">Göğüs (En)</th>
-                            <th class="p-3 border-b border-studio-border">Boy</th>
-                            <th class="p-3 border-b border-studio-border">Omuz</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-studio-border/60">
-                        <tr>
-                            <td class="p-3 font-bold text-amberBrand-500">S</td>
-                            <td class="p-3">52 cm</td>
-                            <td class="p-3">71 cm</td>
-                            <td class="p-3">48 cm</td>
-                        </tr>
-                        <tr class="bg-studio-850/40">
-                            <td class="p-3 font-bold text-amberBrand-500">M</td>
-                            <td class="p-3">55 cm</td>
-                            <td class="p-3">73 cm</td>
-                            <td class="p-3">50 cm</td>
-                        </tr>
-                        <tr>
-                            <td class="p-3 font-bold text-amberBrand-500">L</td>
-                            <td class="p-3">58 cm</td>
-                            <td class="p-3">75 cm</td>
-                            <td class="p-3">52 cm</td>
-                        </tr>
-                        <tr class="bg-studio-850/40">
-                            <td class="p-3 font-bold text-amberBrand-500">XL</td>
-                            <td class="p-3">61 cm</td>
-                            <td class="p-3">77 cm</td>
-                            <td class="p-3">55 cm</td>
-                        </tr>
-                        <tr>
-                            <td class="p-3 font-bold text-amberBrand-500">2XL</td>
-                            <td class="p-3">65 cm</td>
-                            <td class="p-3">79 cm</td>
-                            <td class="p-3">58 cm</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <p class="text-[11px] text-zinc-500 italic">
-                * Ölçüler AtölyeModa rahat kesim (oversize) kalıplarımıza aittir. Rahat salaş görünüm için standart bedeninizi tercih ediniz.
-            </p>
-        </div>
+    <!-- STUDIO TOAST NOTIFICATION -->
+    <div id="studio-toast" class="fixed bottom-5 right-5 z-50 bg-studio-900 border border-amberBrand-500/50 text-white px-4 py-3 rounded-2xl shadow-2xl text-xs font-semibold flex items-center gap-2.5 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <i class="fa-solid fa-circle-check text-amberBrand-500 text-base"></i>
+        <span id="toast-text-status">İşlem tamamlandı</span>
     </div>
 
-    <!-- Toast Notification -->
-    <div id="studio-toast" class="fixed bottom-6 right-6 bg-studio-850 border border-studio-border text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center space-x-3 transition-all transform translate-y-24 opacity-0 z-50">
-        <i id="toast-icon-status" class="fa-solid fa-circle-check text-amberBrand-500 text-base"></i>
-        <span id="toast-text-status" class="text-xs font-semibold">İşlem başarıyla tamamlandı</span>
-    </div>
-
-    <!-- JAVASCRIPT STUDIO ENGINE -->
     <script>
-        // --- Catalog Items matching the 8 cards in user photo ---
+        // --- ORİJİNAL 8 MODEL KATALOĞU ---
         const CATALOG_ITEMS = [
-            {
-                id: 'card-1',
-                type: 'tshirt',
-                name: 'Oversized Tişört',
-                color: '#32373d', // Dark gray / Anthracite
-                price: 350,
-                selected: true
-            },
-            {
-                id: 'card-2',
-                type: 'hoodie',
-                name: 'Kapüşonlu Sweatshirt',
-                color: '#2e343b', // Slate dark hoodie
-                price: 650,
-                selected: false
-            },
-            {
-                id: 'card-3',
-                type: 'tshirt',
-                name: 'Oversized Tişört',
-                color: '#00a8ff', // Vibrant cyan / blue
-                price: 350,
-                selected: false
-            },
-            {
-                id: 'card-4',
-                type: 'hoodie',
-                name: 'Kapüşonlu Sweatshirt',
-                color: '#fbc531', // Vibrant yellow hoodie
-                price: 650,
-                selected: false
-            },
-            {
-                id: 'card-5',
-                type: 'tshirt',
-                name: 'Oversized Tişört',
-                color: '#f8c291', // Peach / Beige t-shirt
-                price: 350,
-                selected: false
-            },
-            {
-                id: 'card-6',
-                type: 'hoodie',
-                name: 'Kapüşonlu Sweatshirt',
-                color: '#2563eb', // Royal blue hoodie
-                price: 650,
-                selected: false
-            },
-            {
-                id: 'card-7',
-                type: 'classic-tshirt',
-                name: 'Mayon Tişört',
-                color: '#f8fafc', // Crisp white classic t-shirt
-                price: 320,
-                selected: false
-            },
-            {
-                id: 'card-8',
-                type: 'hoodie',
-                name: 'Kapüşonlu Sweatshirt',
-                color: '#d1fae5', // Mint / soft light green hoodie
-                price: 650,
-                selected: false
-            }
+            { id: 'hoodie-charcoal', name: 'Kapüşonlu Hoodie', type: 'hoodie', color: '#32373d', price: 699 },
+            { id: 'hoodie-cream', name: 'Krem Hoodie', type: 'hoodie', color: '#f8fafc', price: 699 },
+            { id: 'hoodie-navy', name: 'Lacivert Hoodie', type: 'hoodie', color: '#1e293b', price: 729 },
+            { id: 'oversize-black', name: 'Oversize Siyah Tişört', type: 'oversized-tshirt', color: '#181b20', price: 399 },
+            { id: 'oversize-sage', name: 'Oversize Adaçayı Tişört', type: 'oversized-tshirt', color: '#6b7f71', price: 419 },
+            { id: 'classic-white', name: 'Klasik Beyaz Tişört', type: 'classic-tshirt', color: '#f8fafc', price: 329 },
+            { id: 'classic-burgundy', name: 'Klasik Bordo Tişört', type: 'classic-tshirt', color: '#7f1d1d', price: 349 },
+            { id: 'oversize-amber', name: 'Oversize Hardal Tişört', type: 'oversized-tshirt', color: '#b45309', price: 429 }
         ];
 
         const COLOR_SWATCHES = [
-            '#121417', '#2c323d', '#4b5563', '#fcfcfd',
-            '#e8dec8', '#0099e5', '#1e40af', '#0f172a',
-            '#f59e0b', '#dc2626', '#881337', '#059669',
-            '#3f4f34', '#7c3aed', '#ec4899', '#f8c291',
-            '#a7f3d0', '#38bdf8'
+            '#32373d', '#181b20', '#f8fafc', '#1e293b', '#7f1d1d', '#065f46',
+            '#b45309', '#6b7f71', '#3b82f6', '#7c3aed', '#db2777', '#d1fae5'
         ];
 
         const STICKER_LIST = [
-            'fa-fire', 'fa-bolt', 'fa-crown', 'fa-dragon',
-            'fa-skull', 'fa-star', 'fa-heart', 'fa-gem',
-            'fa-cat', 'fa-compass', 'fa-feather', 'fa-face-smile'
+            'fa-bolt', 'fa-crown', 'fa-fire', 'fa-star',
+            'fa-heart', 'fa-dragon', 'fa-skull', 'fa-peace',
+            'fa-rocket', 'fa-gem', 'fa-sun', 'fa-moon'
         ];
 
-        // --- Application State ---
-        let studioState = {
-            activeCardId: 'card-1',
-            activeType: 'tshirt',
+        // --- Studio Application State ---
+        const studioState = {
+            activeCardId: 'hoodie-charcoal',
+            activeType: 'hoodie',
             activeColor: '#32373d',
-            activeSize: 'M',
+            activeSize: 'L',
+            currentView: 'front',
             activePattern: 'none',
             patternColor: '#ffffff',
             patternScale: 1.0,
             patternOpacity: 0.40,
-            currentView: 'front', // 'front' | 'back'
             techniquePrice: 0,
             techniqueName: 'Dijital Baskı',
+            elementsCount: 0,
             selectedElement: null,
-            elementsCount: 0
+            // Yeni Arama, Filtreleme, Sıralama ve Favoriler State'i
+            searchQuery: '',
+            filterType: 'all',
+            sortBy: 'default',
+            favorites: []
         };
 
         // --- DOM Cache ---
@@ -857,22 +759,55 @@
             initInteractiveTilt();
             initEventHandlers();
             recalculateSummary();
+            updateFavoriteButtonUI();
         });
 
-        // --- Render the 8 Product Selection Cards with realistic micro-illustrations ---
+        // --- ARAMA, FİLTRELEME VE SIRALAMA UYGULANMIŞ ÜRÜN KATALOĞU ---
+        function getFilteredCatalogItems() {
+            let items = CATALOG_ITEMS.filter(item => {
+                const matchesSearch = item.name.toLowerCase().includes(studioState.searchQuery.toLowerCase());
+                const matchesType = studioState.filterType === 'all' || item.type === studioState.filterType;
+                return matchesSearch && matchesType;
+            });
+
+            if (studioState.sortBy === 'price-asc') {
+                items.sort((a, b) => a.price - b.price);
+            } else if (studioState.sortBy === 'price-desc') {
+                items.sort((a, b) => b.price - a.price);
+            } else if (studioState.sortBy === 'name-asc') {
+                items.sort((a, b) => a.name.localeCompare(b.name, 'tr'));
+            }
+
+            return items;
+        }
+
         function renderCardCatalog() {
             const container = document.getElementById('garment-cards-grid');
-            container.innerHTML = '';
+            const badge = document.getElementById('garment-count-badge');
+            const filteredItems = getFilteredCatalogItems();
 
-            CATALOG_ITEMS.forEach(item => {
+            container.innerHTML = '';
+            if (badge) badge.textContent = `${filteredItems.length} Model Mevcut`;
+
+            if (filteredItems.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-2 py-8 text-center bg-studio-850/50 rounded-2xl border border-dashed border-studio-border">
+                        <i class="fa-solid fa-magnifying-glass text-xl text-zinc-500 mb-2"></i>
+                        <p class="text-xs text-zinc-400">Aramanıza uygun kıyafet modeli bulunamadı.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredItems.forEach(item => {
                 const isSelected = item.id === studioState.activeCardId;
                 const card = document.createElement('div');
-                card.className = `product-card cursor-pointer rounded-2xl p-3 border transition-all duration-200 flex flex-col items-center justify-between h-44 group ${
+                card.className = `product-card cursor-pointer rounded-2xl p-3 border transition-all duration-200 flex flex-col items-center justify-between h-48 group ${
                     isSelected ? 'active border-amberBrand-500' : 'border-studio-border bg-studio-card hover:bg-studio-cardHover hover:border-zinc-600'
                 }`;
                 card.onclick = () => selectCatalogItem(item);
 
-                // SVG mini-illustration based on type & color
+                // Orijinal mini SVG illüstrasyonu
                 const miniSvg = generateMiniatureSvg(item.type, item.color);
 
                 card.innerHTML = `
@@ -881,13 +816,14 @@
                     </div>
                     <div class="w-full text-center mt-2 pt-2 border-t border-studio-border/50">
                         <span class="text-xs font-bold text-white block truncate">${item.name}</span>
+                        <span class="text-[11px] font-extrabold text-amberBrand-400 block mt-0.5">${item.price} ₺</span>
                     </div>
                 `;
                 container.appendChild(card);
             });
         }
 
-        // --- Generate Mini SVG for Cards ---
+        // --- Generate Mini SVG for Cards (Orijinal Çizimler) ---
         function generateMiniatureSvg(type, color) {
             const isWhite = color === '#f8fafc' || color === '#ffffff';
             const strokeColor = isWhite ? '#cbd5e1' : '#1e293b';
@@ -895,16 +831,11 @@
             if (type === 'hoodie') {
                 return `
                 <svg viewBox="0 0 120 120" class="w-24 h-24 filter drop-shadow-md">
-                    <!-- Base Hoodie Body -->
                     <path d="M35 30 L45 18 C55 14 65 14 75 18 L85 30 L102 52 L88 58 L86 102 L34 102 L32 58 L18 52 Z" fill="${color}" stroke="${strokeColor}" stroke-width="2"/>
-                    <!-- Hood Neck Opening & Folds -->
                     <path d="M46 20 C46 36 74 36 74 20" fill="none" stroke="${strokeColor}" stroke-width="2"/>
                     <path d="M48 24 C52 42 68 42 72 24" fill="rgba(0,0,0,0.22)"/>
-                    <!-- Drawstrings -->
                     <path d="M54 34 L54 52 M66 34 L66 52" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
-                    <!-- Kangaroo Pocket -->
                     <path d="M42 74 L78 74 L84 94 L36 94 Z" fill="none" stroke="${strokeColor}" stroke-width="1.8"/>
-                    <!-- Shading Highlights -->
                     <path d="M35 30 L85 30" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
                     <path d="M36 58 C38 75 38 90 36 102" stroke="rgba(0,0,0,0.18)" stroke-width="2"/>
                     <path d="M84 58 C82 75 82 90 84 102" stroke="rgba(0,0,0,0.18)" stroke-width="2"/>
@@ -912,27 +843,19 @@
             } else if (type === 'classic-tshirt') {
                 return `
                 <svg viewBox="0 0 120 120" class="w-24 h-24 filter drop-shadow-md">
-                    <!-- Base Fitted T-Shirt -->
                     <path d="M36 28 L48 22 C56 26 64 26 72 22 L84 28 L98 46 L86 52 L84 100 L36 100 L34 52 L22 46 Z" fill="${color}" stroke="${strokeColor}" stroke-width="2"/>
-                    <!-- Crew Neck -->
                     <path d="M48 22 C52 30 68 30 72 22" fill="none" stroke="${strokeColor}" stroke-width="2.2"/>
                     <path d="M50 23 C54 28 66 28 70 23" fill="rgba(0,0,0,0.18)"/>
-                    <!-- Sleeve & Body folds -->
                     <path d="M36 50 C40 70 40 85 38 98" stroke="rgba(0,0,0,0.12)" stroke-width="2"/>
                     <path d="M84 50 C80 70 80 85 82 98" stroke="rgba(0,0,0,0.12)" stroke-width="2"/>
                 </svg>`;
             } else {
-                // Oversized T-Shirt
                 return `
                 <svg viewBox="0 0 120 120" class="w-24 h-24 filter drop-shadow-md">
-                    <!-- Oversized Boxy T-Shirt Silhouette -->
                     <path d="M34 26 L46 20 C55 24 65 24 74 20 L86 26 L102 48 L88 54 L86 102 L34 102 L32 54 L18 48 Z" fill="${color}" stroke="${strokeColor}" stroke-width="2"/>
-                    <!-- Deep Crew Rib Neck -->
                     <path d="M46 20 C50 31 70 31 74 20" fill="none" stroke="${strokeColor}" stroke-width="2.5"/>
                     <path d="M48 21 C52 28 68 28 72 21" fill="rgba(0,0,0,0.25)"/>
-                    <!-- Shoulder highlight -->
                     <path d="M34 26 L46 20 M74 20 L86 26" stroke="rgba(255,255,255,0.3)" stroke-width="1.8"/>
-                    <!-- Side 3D Folds -->
                     <path d="M35 52 C40 72 40 88 36 100" stroke="rgba(0,0,0,0.18)" stroke-width="2.5"/>
                     <path d="M85 52 C80 72 80 88 84 100" stroke="rgba(0,0,0,0.18)" stroke-width="2.5"/>
                 </svg>`;
@@ -945,11 +868,9 @@
             studioState.activeType = item.type;
             studioState.activeColor = item.color;
 
-            // Sync color picker UI
             document.getElementById('custom-color-input').value = item.color;
             document.getElementById('custom-color-code').textContent = item.color.toUpperCase();
             
-            // Adjust printable box position slightly for hoodie vs tshirt
             if (item.type === 'hoodie') {
                 printBox.style.top = '27%';
                 printBox.style.height = '42%';
@@ -962,6 +883,7 @@
             renderColorSwatches();
             render3DGarment();
             recalculateSummary();
+            updateFavoriteButtonUI();
         }
 
         // --- Render Color Swatches ---
@@ -983,6 +905,7 @@
                     renderColorSwatches();
                     render3DGarment();
                     recalculateSummary();
+                    updateFavoriteButtonUI();
                 };
 
                 if (isSelected) {
@@ -1007,8 +930,6 @@
             });
         }
 
-        // --- Render 3D Realistic Garment (Ultra-realistic SVG with Multi-stop Shading & Texture) ---
-        // --- Helper to test if a color is light or dark for optimal contrast ---
         function isColorLight(hex) {
             if (!hex || typeof hex !== 'string') return false;
             let c = hex.replace('#', '');
@@ -1021,7 +942,6 @@
             return brightness > 155;
         }
 
-        // --- Pattern SVG Generator with True Garment Conformance ---
         function generatePatternDefs(pattern, patternColor, scale) {
             if (!pattern || pattern === 'none') return '';
             const s = scale || 1.0;
@@ -1075,7 +995,6 @@
             return '';
         }
 
-        // --- Render 3D Realistic Garment (Ultra-realistic SVG with Multi-stop Shading & Texture) ---
         function render3DGarment() {
             const type = studioState.activeType;
             const color = studioState.activeColor;
@@ -1110,33 +1029,18 @@
             return `
             <defs>
                 ${patternDefs}
-                
-                <!-- Fabric Micro-Texture Filter -->
-                <filter id="fabricTexture" x="0%" y="0%" width="100%" height="100%">
-                    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" result="noise" />
-                    <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 0.15 0" />
-                    <feBlend mode="multiply" in="SourceGraphic" result="blend" />
-                </filter>
-
-                <!-- Ground Shadow Blur -->
                 <filter id="floorShadowBlur" x="-30%" y="-30%" width="160%" height="160%">
                     <feGaussianBlur stdDeviation="16" />
                 </filter>
-
-                <!-- Collar Depth Gradient -->
                 <linearGradient id="collarInnerGrad" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stop-color="#000000" stop-opacity="0.9"/>
                     <stop offset="100%" stop-color="#000000" stop-opacity="0.25"/>
                 </linearGradient>
-
-                <!-- 3D Volumetric Torso Lighting -->
                 <radialGradient id="torsoHighlight" cx="48%" cy="36%" r="52%">
                     <stop offset="0%" stop-color="#ffffff" stop-opacity="${isLight ? '0.18' : '0.35'}"/>
                     <stop offset="60%" stop-color="#ffffff" stop-opacity="0.04"/>
                     <stop offset="100%" stop-color="#000000" stop-opacity="${isLight ? '0.28' : '0.45'}"/>
                 </radialGradient>
-
-                <!-- Ambient Occlusion Shadow Gradient -->
                 <linearGradient id="ambientShading" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stop-color="#ffffff" stop-opacity="0.08"/>
                     <stop offset="70%" stop-color="#000000" stop-opacity="0.1"/>
@@ -1144,55 +1048,44 @@
                 </linearGradient>
             </defs>
 
-            <!-- 1. Realistic Floor Ambient Occlusion Shadow -->
             <ellipse cx="300" cy="555" rx="180" ry="24" fill="#000000" opacity="0.65" filter="url(#floorShadowBlur)" />
 
-            <!-- 2. Inside Back Collar Depth (Front view only) -->
             ${isFront ? `
             <path d="M265 110 C280 92 320 92 335 110 C325 125 275 125 265 110 Z" fill="url(#collarInnerGrad)"/>
             <path d="M265 110 C280 95 320 95 335 110" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" fill="none"/>
             <rect x="290" y="102" width="20" height="8" rx="2" fill="rgba(255,255,255,0.35)"/>
             ` : ''}
 
-            <!-- 3. Base Colored T-Shirt Body -->
             <path d="${bodyPath}" fill="${baseColor}" stroke="rgba(0,0,0,0.45)" stroke-width="2.5" />
 
-            <!-- 4. Pattern Layer (STRICTLY CONFORMED TO GARMENT SILHOUETTE - ZERO SPILLOVER!) -->
             ${pattern !== 'none' ? `
             <path d="${bodyPath}" fill="url(#activeFabricPattern)" opacity="${patternOpacity}" style="mix-blend-mode: ${patternBlend}; pointer-events: none;" />
             ` : ''}
 
-            <!-- 5. 3D Body Lighting & Volumetric Curvature -->
             <path d="${bodyPath}" fill="url(#torsoHighlight)" style="mix-blend-mode: ${isLight ? 'multiply' : 'screen'}; pointer-events: none;" />
             <path d="${bodyPath}" fill="url(#ambientShading)" style="mix-blend-mode: multiply; pointer-events: none;" />
 
-            <!-- 6. Sleeve Seams & Depth (Separates sleeve visually from torso!) -->
             <path d="M170 120 C182 165 180 215 180 260" stroke="rgba(0,0,0,0.35)" stroke-width="2" fill="none"/>
             <path d="M172 120 C184 165 182 215 182 260" stroke="rgba(255,255,255,0.18)" stroke-width="1.2" fill="none"/>
             <path d="M430 120 C418 165 420 215 420 260" stroke="rgba(0,0,0,0.35)" stroke-width="2" fill="none"/>
             <path d="M428 120 C416 165 418 215 418 260" stroke="rgba(255,255,255,0.18)" stroke-width="1.2" fill="none"/>
 
-            <!-- 7. Natural Armpit Tension Creases & Fabric Folds -->
             <path d="M180 240 Q210 270 230 290" stroke="rgba(0,0,0,0.35)" stroke-width="3" stroke-linecap="round" fill="none"/>
             <path d="M182 250 Q205 278 220 298" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
             <path d="M420 240 Q390 270 370 290" stroke="rgba(0,0,0,0.35)" stroke-width="3" stroke-linecap="round" fill="none"/>
             <path d="M418 250 Q395 278 380 298" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
 
-            <!-- Waist Tension Waves -->
             <path d="M186 385 Q235 408 290 402" stroke="rgba(0,0,0,0.22)" stroke-width="2" stroke-linecap="round" fill="none"/>
             <path d="M414 395 Q365 418 310 412" stroke="rgba(0,0,0,0.22)" stroke-width="2" stroke-linecap="round" fill="none"/>
 
-            <!-- 8. Shoulder Top Ridge Highlights -->
             <path d="M170 120 C215 95 242 90 270 110" stroke="rgba(255,255,255,0.35)" stroke-width="2" fill="none"/>
             <path d="M330 110 C358 90 385 95 430 120" stroke="rgba(255,255,255,0.35)" stroke-width="2" fill="none"/>
 
-            <!-- 9. Sleeve Hem Seams & Highlights -->
             <path d="M120 250 C140 268 165 270 180 260" stroke="rgba(0,0,0,0.4)" stroke-width="2" fill="none"/>
             <path d="M121 247 C141 265 166 267 181 257" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" fill="none"/>
             <path d="M420 260 C435 270 460 268 480 250" stroke="rgba(0,0,0,0.4)" stroke-width="2" fill="none"/>
             <path d="M419 257 C434 267 459 265 479 247" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" fill="none"/>
 
-            <!-- 10. Collar Ribbed Band -->
             ${isFront ? `
             <path d="M265 110 C280 135 320 135 335 110 C338 116 335 124 320 138 C280 138 262 116 265 110 Z" fill="rgba(0,0,0,0.3)"/>
             <path d="M265 110 C280 135 320 135 335 110" stroke="rgba(0,0,0,0.55)" stroke-width="3" fill="none"/>
@@ -1203,7 +1096,6 @@
             <path d="M210 160 Q300 175 390 160" stroke="rgba(0,0,0,0.3)" stroke-width="1.8" stroke-dasharray="4,3" fill="none"/>
             `}
 
-            <!-- 11. Bottom Hem Curve & Twin Stitch -->
             <path d="M170 530 C235 545 365 545 430 530" stroke="rgba(0,0,0,0.55)" stroke-width="2.5" fill="none"/>
             <path d="M172 522 C236 537 364 537 428 522" stroke="rgba(0,0,0,0.25)" stroke-width="1.2" stroke-dasharray="5,3" fill="none"/>
             <path d="M173 518 C236 533 364 533 427 518" stroke="rgba(0,0,0,0.25)" stroke-width="1.2" stroke-dasharray="5,3" fill="none"/>
@@ -1235,38 +1127,29 @@
                 </linearGradient>
             </defs>
 
-            <!-- 1. Floor Shadow -->
             <ellipse cx="300" cy="555" rx="190" ry="26" fill="#000000" opacity="0.75" filter="url(#hoodieFloorBlur)" />
 
-            <!-- 2. Base Colored Hoodie Body -->
             <path d="${bodyPath}" fill="${baseColor}" stroke="rgba(0,0,0,0.45)" stroke-width="2.5"/>
 
-            <!-- 3. Pattern Layer (STRICTLY CONFORMED TO GARMENT SILHOUETTE - ZERO SPILLOVER!) -->
             ${pattern !== 'none' ? `
             <path d="${bodyPath}" fill="url(#activeFabricPattern)" opacity="${patternOpacity}" style="mix-blend-mode: ${patternBlend}; pointer-events: none;" />
             ` : ''}
 
-            <!-- 4. 3D Volumetric Body Lighting -->
             <path d="${bodyPath}" fill="url(#hoodieHighlight)" style="mix-blend-mode: ${isLight ? 'multiply' : 'screen'}; pointer-events: none;"/>
             <path d="${bodyPath}" fill="url(#hoodieAmbient)" style="mix-blend-mode: multiply; pointer-events: none;"/>
 
-            <!-- 5. Sleeve Drop Shoulder Seams -->
             <path d="M175 140 C185 185 188 240 190 295" stroke="rgba(0,0,0,0.35)" stroke-width="2.2" fill="none"/>
             <path d="M177 140 C187 185 190 240 192 295" stroke="rgba(255,255,255,0.18)" stroke-width="1.2" fill="none"/>
             <path d="M425 140 C415 185 412 240 410 295" stroke="rgba(0,0,0,0.35)" stroke-width="2.2" fill="none"/>
             <path d="M423 140 C413 185 410 240 408 295" stroke="rgba(255,255,255,0.18)" stroke-width="1.2" fill="none"/>
 
-            <!-- 6. 3D Hood Construction & Folds -->
             ${isFront ? `
-            <!-- Hood Drape on Shoulders -->
             <path d="M220 120 C240 85 270 75 300 75 C330 75 360 85 380 120 C360 160 330 180 300 180 C270 180 240 160 220 120 Z" fill="rgba(0,0,0,0.4)"/>
             <path d="M235 110 C250 85 275 80 300 80 C325 80 350 85 365 110 C350 145 325 160 300 160 C275 160 250 145 235 110 Z" fill="${baseColor}"/>
             ${pattern !== 'none' ? `
             <path d="M235 110 C250 85 275 80 300 80 C325 80 350 85 365 110 C350 145 325 160 300 160 C275 160 250 145 235 110 Z" fill="url(#activeFabricPattern)" opacity="${patternOpacity * 0.75}" style="mix-blend-mode: ${patternBlend};"/>
             ` : ''}
-            <!-- Deep Hood Opening Shadow -->
             <path d="M255 110 C270 95 330 95 345 110 C335 140 265 140 255 110 Z" fill="#080a0e"/>
-            <!-- Metal Grommets & White Braided Drawstrings -->
             <circle cx="275" cy="170" r="3.5" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
             <circle cx="325" cy="170" r="3.5" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
             <path d="M275 174 C275 220 265 240 270 270" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round" fill="none" filter="drop-shadow(0 2px 3px rgba(0,0,0,0.4))"/>
@@ -1274,31 +1157,25 @@
             <path d="M325 174 C325 220 335 240 330 270" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round" fill="none" filter="drop-shadow(0 2px 3px rgba(0,0,0,0.4))"/>
             <rect x="328" y="266" width="4.5" height="11" rx="1.5" fill="#94a3b8"/>
 
-            <!-- Front Kangaroo Pouch Pocket with 3D Depth -->
             <path d="M210 380 L390 380 L415 480 L185 480 Z" fill="${baseColor}" stroke="rgba(0,0,0,0.35)" stroke-width="2"/>
             ${pattern !== 'none' ? `
             <path d="M210 380 L390 380 L415 480 L185 480 Z" fill="url(#activeFabricPattern)" opacity="${patternOpacity}" style="mix-blend-mode: ${patternBlend};"/>
             ` : ''}
-            <!-- Pocket Entry Openings -->
             <path d="M210 380 L185 480" stroke="rgba(0,0,0,0.5)" stroke-width="3"/>
             <path d="M390 380 L415 480" stroke="rgba(0,0,0,0.5)" stroke-width="3"/>
             <path d="M210 380 L390 380" stroke="rgba(255,255,255,0.22)" stroke-width="1.8"/>
             <path d="M212 390 L388 390" stroke="rgba(0,0,0,0.25)" stroke-width="1.2" stroke-dasharray="4,3"/>
-            <!-- Bar-Tack Pocket Stitches -->
             <line x1="208" y1="380" x2="216" y2="380" stroke="#f59e0b" stroke-width="2"/>
             <line x1="384" y1="380" x2="392" y2="380" stroke="#f59e0b" stroke-width="2"/>
             ` : `
-            <!-- Back Hood Drape -->
             <path d="M220 100 C250 60 350 60 380 100 C370 195 230 195 220 100 Z" fill="rgba(0,0,0,0.4)"/>
             <path d="M230 105 C255 75 345 75 370 105 C360 180 240 180 230 105 Z" fill="${baseColor}" stroke="rgba(0,0,0,0.35)" stroke-width="2"/>
             <path d="M300 85 L300 175" stroke="rgba(0,0,0,0.35)" stroke-width="2" stroke-linecap="round"/>
             `}
 
-            <!-- Ribbed Hem & Waistband with Rib Lines -->
             <path d="M180 500 C240 515 360 515 420 500 L420 530 C360 545 240 545 180 530 Z" fill="rgba(0,0,0,0.3)"/>
             <path d="M180 500 C240 515 360 515 420 500" stroke="rgba(0,0,0,0.45)" stroke-width="2.5" fill="none"/>
             <path d="M180 530 C240 545 360 545 420 530" stroke="rgba(0,0,0,0.45)" stroke-width="2.5" fill="none"/>
-            <!-- Waistband Rib texture stitches -->
             <path d="M220 508 L220 535 M260 512 L260 538 M300 515 L300 542 M340 512 L340 538 M380 508 L380 535" stroke="rgba(0,0,0,0.25)" stroke-width="1.5"/>
             `;
         }
@@ -1321,6 +1198,107 @@
             document.getElementById('summary-total-price').textContent = `${totalPrice} ₺`;
         }
 
+        // --- YENİ KULLANICI ETKİLEŞİMİ: FAVORİ TASARIMLARI KAYDETME & YÜKLEME ---
+        function getDesignSignature() {
+            return `${studioState.activeCardId}_${studioState.activeColor}_${studioState.activePattern}_${studioState.activeSize}_${studioState.elementsCount}`;
+        }
+
+        function updateFavoriteButtonUI() {
+            const sig = getDesignSignature();
+            const isFav = studioState.favorites.some(f => f.signature === sig);
+            const heartIcon = document.getElementById('favorite-heart-icon');
+            const badge = document.getElementById('favorites-count-badge');
+
+            if (heartIcon) {
+                heartIcon.className = isFav ? 'fa-solid fa-heart text-lg text-rose-500' : 'fa-regular fa-heart text-lg';
+            }
+            if (badge) {
+                badge.textContent = studioState.favorites.length;
+            }
+        }
+
+        function toggleFavoriteDesign() {
+            const sig = getDesignSignature();
+            const existingIndex = studioState.favorites.findIndex(f => f.signature === sig);
+
+            if (existingIndex > -1) {
+                studioState.favorites.splice(existingIndex, 1);
+                showStudioToast('Tasarım favorilerden çıkarıldı');
+            } else {
+                const currentItem = CATALOG_ITEMS.find(i => i.id === studioState.activeCardId) || CATALOG_ITEMS[0];
+                studioState.favorites.push({
+                    signature: sig,
+                    cardId: studioState.activeCardId,
+                    type: studioState.activeType,
+                    name: currentItem.name,
+                    color: studioState.activeColor,
+                    size: studioState.activeSize,
+                    pattern: studioState.activePattern,
+                    totalPrice: document.getElementById('summary-total-price').textContent,
+                    frontHTML: layerFront.innerHTML,
+                    backHTML: layerBack.innerHTML,
+                    elementsCount: studioState.elementsCount
+                });
+                showStudioToast('Tasarım favorilerinize kaydedildi!');
+            }
+            updateFavoriteButtonUI();
+        }
+
+        function renderFavoritesModalList() {
+            const listEl = document.getElementById('favorites-modal-list');
+            if (studioState.favorites.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-zinc-400 text-center py-6">Henüz favori tasarım kaydetmediniz.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = studioState.favorites.map((fav, idx) => `
+                <div class="flex items-center justify-between bg-studio-850 p-3 rounded-xl border border-studio-border">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg border border-white/20 shrink-0" style="background-color:${fav.color}"></span>
+                        <div>
+                            <div class="text-xs font-bold text-white">${fav.name} (${fav.size})</div>
+                            <div class="text-[11px] text-amberBrand-400 font-semibold">${fav.totalPrice}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="loadFavoriteDesign(${idx})" class="px-2.5 py-1.5 bg-amberBrand-500 text-black font-bold rounded-lg text-[11px] hover:bg-amberBrand-400 transition-all">Yükle</button>
+                        <button onclick="deleteFavoriteDesign(${idx})" class="px-2 py-1.5 text-zinc-400 hover:text-rose-400 text-xs"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.loadFavoriteDesign = function(idx) {
+            const fav = studioState.favorites[idx];
+            if (!fav) return;
+            studioState.activeCardId = fav.cardId;
+            studioState.activeType = fav.type;
+            studioState.activeColor = fav.color;
+            studioState.activeSize = fav.size;
+            studioState.activePattern = fav.pattern;
+            studioState.elementsCount = fav.elementsCount;
+
+            layerFront.innerHTML = fav.frontHTML;
+            layerBack.innerHTML = fav.backHTML;
+            document.querySelectorAll('.design-element').forEach(el => {
+                makeDraggable(el);
+            });
+
+            renderCardCatalog();
+            renderColorSwatches();
+            render3DGarment();
+            recalculateSummary();
+            updateFavoriteButtonUI();
+            document.getElementById('modal-favorites-window').classList.add('hidden');
+            showStudioToast('Favori tasarım stüdyoya yüklendi!');
+        };
+
+        window.deleteFavoriteDesign = function(idx) {
+            studioState.favorites.splice(idx, 1);
+            updateFavoriteButtonUI();
+            renderFavoritesModalList();
+        };
+
         // --- Interactive 3D Parallax Tilt Effect ---
         function initInteractiveTilt() {
             viewportStage.addEventListener('mousemove', (e) => {
@@ -1328,7 +1306,7 @@
                 const x = e.clientX - rect.left - rect.width / 2;
                 const y = e.clientY - rect.top - rect.height / 2;
                 
-                const rotateX = -(y / rect.height) * 10; // max 5 deg tilt
+                const rotateX = -(y / rect.height) * 10;
                 const rotateY = (x / rect.width) * 12;
 
                 garmentStage.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
@@ -1367,7 +1345,8 @@
 
             studioState.elementsCount++;
             recalculateSummary();
-            showStudioToast('Metin tasarıma eklendi');
+            updateFavoriteButtonUI();
+            showStudioToast('Özel yazı tasarıma eklendi');
         }
 
         // --- Add Sticker Icon to Canvas ---
@@ -1390,6 +1369,7 @@
 
             studioState.elementsCount++;
             recalculateSummary();
+            updateFavoriteButtonUI();
             showStudioToast('Grafik etiketi eklendi');
         }
 
@@ -1412,6 +1392,7 @@
 
             studioState.elementsCount++;
             recalculateSummary();
+            updateFavoriteButtonUI();
             showStudioToast('Görsel başarıyla yüklendi');
         }
 
@@ -1446,7 +1427,6 @@
                 let deltaX = ev.clientX - startX;
                 let deltaY = ev.clientY - startY;
 
-                // Reverse delta for left/top handles
                 if (pos === 'tl' || pos === 'bl') deltaX = -deltaX;
                 if (pos === 'tl' || pos === 'tr') deltaY = -deltaY;
 
@@ -1464,7 +1444,6 @@
                     el.dataset.elSize = String(Math.round(newSize));
                 }
 
-                // Sync action bar slider
                 updateActionBarFromElement(el);
             };
 
@@ -1478,16 +1457,13 @@
             handle.addEventListener('pointerup', onUp);
         }
 
-        // --- Apply color to selected element ---
         function applyColorToElement(el, color) {
             if (!el) return;
             el.dataset.elColor = color;
-            if (el.dataset.elType === 'image') return; // images don't change color
-
+            if (el.dataset.elType === 'image') return;
             el.style.color = color;
         }
 
-        // --- Apply size to selected element ---
         function applySizeToElement(el, size) {
             if (!el) return;
             el.dataset.elSize = String(size);
@@ -1500,7 +1476,6 @@
             }
         }
 
-        // --- Update action bar controls from the selected element ---
         function updateActionBarFromElement(el) {
             if (!el) return;
             const color = el.dataset.elColor || '#f59e0b';
@@ -1510,7 +1485,6 @@
             document.getElementById('element-size-slider').value = size;
             document.getElementById('element-size-label').textContent = size;
 
-            // Disable color controls for images
             const colorRow = document.getElementById('element-color-picker').closest('.flex');
             if (el.dataset.elType === 'image') {
                 colorRow.style.opacity = '0.35';
@@ -1521,7 +1495,6 @@
             }
         }
 
-        // --- Draggable & Interactive Element Behavior ---
         function makeDraggable(el) {
             let isDragging = false;
             let startX, startY, initLeft, initTop;
@@ -1568,6 +1541,53 @@
 
         // --- Event Handlers Setup ---
         function initEventHandlers() {
+            // YENİ: Arama Çubuğu Dinleyicileri
+            const searchInput = document.getElementById('garment-search-input');
+            const clearSearchBtn = document.getElementById('btn-clear-search');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    studioState.searchQuery = e.target.value;
+                    if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', studioState.searchQuery === '');
+                    renderCardCatalog();
+                });
+            }
+            if (clearSearchBtn) {
+                clearSearchBtn.addEventListener('click', () => {
+                    studioState.searchQuery = '';
+                    searchInput.value = '';
+                    clearSearchBtn.classList.add('hidden');
+                    renderCardCatalog();
+                });
+            }
+
+            // YENİ: Filtreleme ve Sıralama Dinleyicileri
+            const typeFilter = document.getElementById('garment-type-filter');
+            if (typeFilter) {
+                typeFilter.addEventListener('change', (e) => {
+                    studioState.filterType = e.target.value;
+                    renderCardCatalog();
+                });
+            }
+            const sortSelect = document.getElementById('garment-sort-select');
+            if (sortSelect) {
+                sortSelect.addEventListener('change', (e) => {
+                    studioState.sortBy = e.target.value;
+                    renderCardCatalog();
+                });
+            }
+
+            // YENİ: Favori Butonu ve Modalı Dinleyicileri
+            const favBtn = document.getElementById('btn-toggle-favorite');
+            if (favBtn) favBtn.addEventListener('click', toggleFavoriteDesign);
+
+            const openFavModalBtn = document.getElementById('btn-open-favorites');
+            if (openFavModalBtn) {
+                openFavModalBtn.addEventListener('click', () => {
+                    renderFavoritesModalList();
+                    document.getElementById('modal-favorites-window').classList.remove('hidden');
+                });
+            }
+
             // Navigation tabs
             document.querySelectorAll('.nav-tab').forEach(tab => {
                 tab.addEventListener('click', () => {
@@ -1580,7 +1600,7 @@
                 });
             });
 
-            // Front/Back Toggle Buttons matching photo
+            // Front/Back Toggle Buttons
             const btnFront = document.getElementById('toggle-view-front');
             const btnBack = document.getElementById('toggle-view-back');
 
@@ -1611,6 +1631,7 @@
                 renderColorSwatches();
                 render3DGarment();
                 recalculateSummary();
+                updateFavoriteButtonUI();
             });
 
             // Add Text Submit
@@ -1645,14 +1666,14 @@
                 }
             });
 
-            // --- Element Action Bar: Color Picker ---
+            // Element Action Bar: Color Picker
             document.getElementById('element-color-picker').addEventListener('input', (e) => {
                 if (studioState.selectedElement) {
                     applyColorToElement(studioState.selectedElement, e.target.value);
                 }
             });
 
-            // --- Element Action Bar: Quick Color Buttons ---
+            // Element Action Bar: Quick Color Buttons
             document.querySelectorAll('#element-quick-colors button[data-qc]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const color = btn.getAttribute('data-qc');
@@ -1663,7 +1684,7 @@
                 });
             });
 
-            // --- Element Action Bar: Size Slider ---
+            // Element Action Bar: Size Slider
             document.getElementById('element-size-slider').addEventListener('input', (e) => {
                 const size = parseInt(e.target.value);
                 document.getElementById('element-size-label').textContent = size;
@@ -1693,6 +1714,7 @@
                     const nameLabel = document.getElementById('pattern-active-name');
                     if (nameLabel) nameLabel.textContent = patternNames[pat] || pat;
                     render3DGarment();
+                    updateFavoriteButtonUI();
                 });
             });
 
@@ -1711,7 +1733,6 @@
                 });
             });
 
-            // Pattern Custom Color Picker
             const customPatternPicker = document.getElementById('pattern-custom-color');
             if (customPatternPicker) {
                 customPatternPicker.addEventListener('input', (e) => {
@@ -1720,7 +1741,6 @@
                 });
             }
 
-            // Pattern Scale Buttons
             document.querySelectorAll('.pattern-scale-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     document.querySelectorAll('.pattern-scale-btn').forEach(b => {
@@ -1734,7 +1754,6 @@
                 });
             });
 
-            // Pattern Opacity Slider
             const patternOpacitySlider = document.getElementById('pattern-opacity-slider');
             if (patternOpacitySlider) {
                 patternOpacitySlider.addEventListener('input', (e) => {
@@ -1753,6 +1772,7 @@
                     selectElement(null);
                     studioState.elementsCount = Math.max(0, studioState.elementsCount - 1);
                     recalculateSummary();
+                    updateFavoriteButtonUI();
                     showStudioToast('Öğe silindi');
                 }
             });
@@ -1772,6 +1792,7 @@
                     });
                     pill.className = 'size-pill active py-2.5 text-xs font-bold rounded-xl border border-amberBrand-500 bg-amberBrand-500 text-black transition-all shadow-md shadow-amber-500/20';
                     studioState.activeSize = pill.getAttribute('data-size');
+                    updateFavoriteButtonUI();
                 });
             });
 
@@ -1796,6 +1817,7 @@
                 studioState.elementsCount = 0;
                 selectElement(null);
                 recalculateSummary();
+                updateFavoriteButtonUI();
                 showStudioToast('Tasarım sıfırlandı');
             });
 
