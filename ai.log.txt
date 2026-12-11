@@ -395,3 +395,4 @@ Arama Özelliği (#garment-search-input): Sol paneldeki kıyafet seçimi bölüm
 Filtreleme ve Sıralama (#garment-type-filter & #garment-sort-select): Kıyafetleri model tipine göre (Tümü, Hoodie, Klasik Tişört, Oversize) filtrelemeni ve fiyata/isme göre sıralamanı sağlar.
 
 Yeni Kullanıcı Etkileşimi (Favori Tasarımlar Sistemi): Sağ paneldeki kalp butonu ile o an tasarladığın kıyafeti, rengini, desenini ve üzerine eklediğin tüm yazı/grafikleri Favorilerim listesine kaydedip üst menüdeki Favoriler penceresinden tek tıkla geri yüklemeni sağlar.
+Artık sağ taraftaki index.html dosyan senin orijinal kıyafet modellerin, gerçekçi SVG çizimlerin ve tüm özelliklerinle birebir aynı şekilde hazır. Kopyalayıp kendi dosyana kaydedebilir ve GitHub branch'lerine push edebilirsin!
